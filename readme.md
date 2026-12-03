@@ -7,6 +7,8 @@ Internationalization
 This package includes utilities for working with different languages in the browser. 
 This package works for client side rendered applications as well as for server side rendered applications.
 
+The package is ESM-only and requires Node.js 26 or newer.
+
 ## Table of content
 
 - [Usage](#usage)
