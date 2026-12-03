@@ -1,4 +1,3 @@
-import { IncomingMessage } from 'http'
 import {
   canUseDOM,
   getCookieFromDocument,
@@ -6,6 +5,7 @@ import {
   isEqualCaseInsensitive,
   setCookie,
 } from './utilities'
+import type { IncomingMessage } from 'node:http'
 
 class Internationalization<T extends string> {
   private readonly cookieName: string

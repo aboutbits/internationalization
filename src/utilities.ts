@@ -4,7 +4,7 @@
  *
  * @param name { string } - Filter keyword
  */
-import { IncomingMessage } from 'http'
+import type { IncomingMessage } from 'node:http'
 
 const getCookiePattern = (name: string): RegExp => RegExp(name + '=.[^;]*')
 

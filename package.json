@@ -23,18 +23,26 @@
     "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
-  "main": "dist/index.js",
-  "typings": "dist/index.d.ts",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
-    "readme.md",
-    "dist/**/*"
+    "dist/"
   ],
   "engines": {
     "npm": ">=10",
     "node": ">=18"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsdown",
     "lint": "eslint --cache",
     "lint:fix": "npm run lint -- --fix",
     "typecheck": "tsc --noEmit",
@@ -53,6 +61,7 @@
     "jest-environment-jsdom": "^29.7.0",
     "prettier": "^3.2.5",
     "ts-jest": "^29.1.2",
+    "tsdown": "^0.23.8",
     "typescript": "^5.4.3"
   }
 }
