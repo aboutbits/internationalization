@@ -37,12 +37,10 @@ let i18n = new Internationalization(supportedLanguages, fallbackLanguage)
 let browserLanguage = i18n.detectBrowserLanguage()
 
 // First check the cookies to see if a language is set. If not it will look in the browser.
-// You can also pass a requiest obejct with which the language can be recognized already during the server side rendering
+// You can also pass a request object with which the language can be recognized already during the server side rendering
 let language = i18n.detectLanguage()
 
-// Sets a cookie with the specified language. 
-// There exists also a static version of this method. 
-// Ex. Internationalization.setLanguage("de")
+// Sets a cookie with the specified language.
 i18n.setLanguage("de")
 
 console.log(browserLanguage)
