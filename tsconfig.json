@@ -1,14 +1,16 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "CommonJS",
-    "moduleResolution": "node",
+    "target": "ES2025",
+    "lib": ["ES2025", "DOM"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
     "declaration": true,
-    "outDir": "./dist",
     "strict": true,
-    "esModuleInterop": true,
-    "types": ["node", "jest"]
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"]
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "**/__test__/*", "**/__tests__/*"]
+  "include": ["src", "tsdown.config.ts", "vitest.config.ts"],
+  "exclude": ["node_modules"]
 }

@@ -1,4 +1,3 @@
-import { IncomingMessage } from 'http'
 import {
   canUseDOM,
   getCookieFromDocument,
@@ -6,6 +5,7 @@ import {
   isEqualCaseInsensitive,
   setCookie,
 } from './utilities'
+import type { LanguageRequest } from './utilities'
 
 class Internationalization<T extends string> {
   private readonly cookieName: string
@@ -87,10 +87,10 @@ class Internationalization<T extends string> {
    *
    * For handling cookies on the server side pass the request object
    *
-   * @param request { IncomingMessage } - Optional: Request object for accessing cookies over request headers
+   * @param request { LanguageRequest } - Optional: Request object for accessing cookies over request headers
    * @return { string } - Found language or fallback language
    */
-  detectLanguage(request?: IncomingMessage): T {
+  detectLanguage(request?: LanguageRequest): T {
     // Check if request is not undefined
     if (request) {
       // Try to get language form cookie
@@ -152,3 +152,4 @@ class Internationalization<T extends string> {
 }
 
 export default Internationalization
+export type { LanguageRequest }
