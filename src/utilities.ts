@@ -1,11 +1,17 @@
 /**
+ * The parts of a server request that are needed to detect the language.
+ * A Node.js `IncomingMessage` fits this type.
+ */
+type LanguageRequest = {
+  headers: { cookie?: string; 'accept-language'?: string }
+}
+
+/**
  * Regex based filter to get cookie values
  * This includes the =
  *
  * @param name { string } - Filter keyword
  */
-import type { IncomingMessage } from 'node:http'
-
 const getCookiePattern = (name: string): RegExp => RegExp(name + '=.[^;]*')
 
 /**
@@ -27,7 +33,7 @@ function getCookieFromDocument(name: string): string | undefined {
 
 function getCookieFromRequest(
   name: string,
-  request: IncomingMessage,
+  request: LanguageRequest,
 ): string | undefined {
   if (request.headers.cookie) {
     const pattern = getCookiePattern(name)
@@ -67,6 +73,8 @@ function canUseDOM(): boolean {
 function isEqualCaseInsensitive(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase()
 }
+
+export type { LanguageRequest }
 
 export {
   canUseDOM,
